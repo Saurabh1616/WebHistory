@@ -51,7 +51,7 @@ export function EvolutionShowcase() {
                 i === siteIdx ? 'border-violet/50 bg-violet/10' : 'border-line bg-white/[0.02] hover:border-line-2'
               }`}
             >
-              {i === siteIdx && <motion.span layoutId="evo-site" className="absolute inset-0 -z-10 rounded-2xl shadow-[0_0_40px_-10px_#a3121e]" />}
+              {i === siteIdx && <motion.span layoutId="evo-site" className="absolute inset-0 -z-10 rounded-2xl shadow-[0_0_40px_-10px_#6366f1]" />}
               <SiteGlyph url={s.url} size={40} />
               <div>
                 <div className="font-display text-lg font-bold">{s.name}</div>
@@ -64,12 +64,12 @@ export function EvolutionShowcase() {
         </div>
 
         {/* browser */}
-        <div className="overflow-hidden rounded-[22px] border border-line-2 bg-ink shadow-[0_50px_140px_-50px_rgba(163,18,30,.7)]">
+        <div className="overflow-hidden rounded-[22px] border border-line-2 bg-ink shadow-[0_50px_140px_-50px_rgba(99,102,241,.5)]">
           <div className="flex items-center gap-3 border-b border-line bg-white/[0.03] px-4 py-3">
             <div className="flex gap-1.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-[#a3121e]" />
-              <span className="h-3 w-3 rounded-full bg-[#d98c6a]" />
-              <span className="h-3 w-3 rounded-full bg-[#fff0dc]/80" />
+              <span className="h-3 w-3 rounded-full bg-[#6366f1]" />
+              <span className="h-3 w-3 rounded-full bg-[#38bdf8]" />
+              <span className="h-3 w-3 rounded-full bg-[#f4f7ff]/75" />
             </div>
             <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 font-mono text-xs text-soft">
               <Lock size={11} className="text-signal" />
@@ -127,7 +127,7 @@ export function EvolutionShowcase() {
                   onClick={() => setYearIdx(i)}
                   className={`relative flex-1 rounded-full px-2 py-2 font-mono text-xs tabular-nums transition-colors ${y === year ? 'text-white' : 'text-mute hover:text-white'}`}
                 >
-                  {y === year && <motion.span layoutId="evo-year" className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet to-volt shadow-[0_0_24px_-4px_#a3121e]" />}
+                  {y === year && <motion.span layoutId="evo-year" className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet to-volt shadow-[0_0_24px_-4px_#38bdf8]" />}
                   {y === site.years.at(-1) && y >= 2024 ? 'Now' : y}
                 </button>
               ))}

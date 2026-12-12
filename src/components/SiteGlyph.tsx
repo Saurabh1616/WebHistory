@@ -1,7 +1,7 @@
 import { findCurated } from '../data/curated';
 import { hostOf } from '../utils/url';
 
-/** Monogram badge for a site: ivory glyph on a burgundy tile, matching the app palette. */
+/** Monogram badge for a site: crisp glyph on a deep indigo tile, matching the app palette. */
 export function SiteGlyph({ url, size = 44 }: { url: string; size?: number }) {
   const c = findCurated(url);
   const host = hostOf(url);
@@ -14,8 +14,8 @@ export function SiteGlyph({ url, size = 44 }: { url: string; size?: number }) {
         width: size,
         height: size,
         fontSize: size * (glyph.length > 2 ? 0.3 : glyph.length > 1 ? 0.36 : 0.46),
-        background: 'radial-gradient(circle at 30% 20%, #a3121e, #790b13 55%, #3d060a 100%)',
-        boxShadow: 'inset 0 0 0 1px rgba(255,240,220,.22), inset 0 1px 0 rgba(255,240,220,.25), 0 0 30px -8px rgba(163,18,30,.9)',
+        background: 'radial-gradient(circle at 30% 20%, #4f46e5, #1e1b4b 58%, #0a0e1c 100%)',
+        boxShadow: 'inset 0 0 0 1px rgba(200,220,255,.22), inset 0 1px 0 rgba(200,220,255,.25), 0 0 28px -8px rgba(56,189,248,.65)',
       }}
     >
       {glyph}

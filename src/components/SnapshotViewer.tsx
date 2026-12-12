@@ -70,13 +70,13 @@ export function SnapshotViewer({ snapshot, onSelect, onPrev, onNext, canPrev, ca
   const bare = archiveUrl(snapshot.timestamp, snapshot.original, true);
 
   return (
-    <div ref={rootRef} className={`flex flex-col overflow-hidden rounded-[22px] border border-line-2 bg-ink shadow-[0_40px_120px_-40px_rgba(163,18,30,.55)] ${isFs ? '!rounded-none' : ''} ${className}`}>
+    <div ref={rootRef} className={`flex flex-col overflow-hidden rounded-[22px] border border-line-2 bg-ink shadow-[0_40px_120px_-40px_rgba(99,102,241,.45)] ${isFs ? '!rounded-none' : ''} ${className}`}>
       {/* chrome */}
       <div className="flex flex-wrap items-center gap-2 border-b border-line bg-gradient-to-b from-white/[0.05] to-transparent px-3 py-2.5">
         <div className="mr-1 hidden gap-1.5 sm:flex" aria-hidden="true">
-          <span className="h-3 w-3 rounded-full bg-[#a3121e]" />
-          <span className="h-3 w-3 rounded-full bg-[#d98c6a]" />
-          <span className="h-3 w-3 rounded-full bg-[#fff0dc]/80" />
+          <span className="h-3 w-3 rounded-full bg-[#6366f1]" />
+          <span className="h-3 w-3 rounded-full bg-[#38bdf8]" />
+          <span className="h-3 w-3 rounded-full bg-[#f4f7ff]/75" />
         </div>
         <button className="icon-btn h-8 w-8" onClick={() => go(-1)} disabled={trail.i === 0} aria-label="Back to previously viewed snapshot" title="Back">
           <ArrowLeft size={14} />
@@ -112,7 +112,7 @@ export function SnapshotViewer({ snapshot, onSelect, onPrev, onNext, canPrev, ca
           <ChevronLeft size={14} /> <span className="hidden sm:inline">Prev snapshot</span>
         </button>
         <div className="flex min-w-0 items-center gap-2 text-center font-mono text-[11px] text-soft">
-          {stepping ? <Spinner size={12} /> : <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal shadow-[0_0_8px_#e9c07a]" />}
+          {stepping ? <Spinner size={12} /> : <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal shadow-[0_0_8px_#34d399]" />}
           <motion.span key={snapshot.timestamp} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="truncate">
             {formatTs(snapshot.timestamp)} · {formatTs(snapshot.timestamp, 'time')}
             {position && position.index > -1 && <span className="hidden text-mute sm:inline"> · {position.index + 1}/{position.total} this year</span>}

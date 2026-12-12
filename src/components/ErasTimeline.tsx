@@ -44,12 +44,12 @@ export function ErasTimeline() {
 
         <div className="relative">
           <div className="absolute inset-x-0 top-[34px] h-px bg-white/10" />
-          <motion.div className="absolute left-0 top-[34px] h-px bg-gradient-to-r from-violet via-cyan to-volt shadow-[0_0_12px_#a3121e]" style={{ width: progress }} />
+          <motion.div className="absolute left-0 top-[34px] h-px bg-gradient-to-r from-violet via-cyan to-volt shadow-[0_0_12px_#38bdf8]" style={{ width: progress }} />
           <motion.div style={{ x }} className="flex w-max gap-6 pl-[max(1rem,calc((100vw-1400px)/2+1.5rem))] pr-[30vw]">
             {ERAS.map((e) => (
               <div key={e.year} className="w-[78vw] max-w-[360px] shrink-0 sm:w-[340px]">
                 <div className="mb-6 flex items-center gap-3">
-                  <span className="relative z-10 h-[14px] w-[14px] rotate-45 border-2 border-violet-2 bg-void shadow-[0_0_16px_#a3121e]" />
+                  <span className="relative z-10 h-[14px] w-[14px] rotate-45 border-2 border-cyan bg-void shadow-[0_0_16px_#38bdf8]" />
                   <span className="font-mono text-xs text-mute">{e.year}</span>
                 </div>
                 <div className="panel spotlight group p-6 transition-transform duration-500 hover:-translate-y-1">

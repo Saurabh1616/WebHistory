@@ -65,7 +65,7 @@ export function SnapshotCalendar({ year, yearSummary, snapshots, current, onPick
             >
               <div className="flex h-[52px] w-full items-end justify-center">
                 <motion.div
-                  className={`w-full max-w-[14px] rounded-[4px] ${active ? 'bg-gradient-to-t from-volt to-violet-2 shadow-[0_0_14px_#a3121e]' : available ? 'bg-violet/40 group-hover:bg-violet/70' : 'bg-white/5'}`}
+                  className={`w-full max-w-[14px] rounded-[4px] ${active ? 'bg-gradient-to-t from-violet to-volt shadow-[0_0_14px_#38bdf8]' : available ? 'bg-violet/45 group-hover:bg-cyan/75' : 'bg-white/5'}`}
                   initial={{ height: 0 }}
                   animate={{ height: h }}
                   transition={{ type: 'spring', stiffness: 200, damping: 22, delay: i * 0.02 }}
@@ -94,7 +94,7 @@ export function SnapshotCalendar({ year, yearSummary, snapshots, current, onPick
               aria-pressed={active}
               title={`${s.timestamp} · HTTP ${s.status}`}
               className={`h-8 min-w-8 rounded-lg border px-1.5 font-mono text-[11px] tabular-nums transition-all ${
-                active ? 'border-violet-2 bg-violet/30 text-white shadow-[0_0_16px_-2px_#a3121e]' : 'border-line text-soft hover:border-violet/50 hover:bg-violet/10'
+                active ? 'border-cyan bg-violet/30 text-white shadow-[0_0_16px_-2px_#38bdf8]' : 'border-line text-soft hover:border-cyan/50 hover:bg-violet/15'
               }`}
             >
               {Number(s.timestamp.slice(6, 8))}

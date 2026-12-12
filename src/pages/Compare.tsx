@@ -140,7 +140,7 @@ export default function Compare() {
               {mode === 'slider' && (
                 <Resolve states={[snapA, snapB]} url={url} height="h-[74vh] min-h-[460px]">
                   {([sa, sb]) => (
-                    <div className="h-[74vh] min-h-[460px] rounded-[22px] border border-line-2 p-1.5 shadow-[0_40px_120px_-40px_rgba(163,18,30,.6)]">
+                    <div className="h-[74vh] min-h-[460px] rounded-[22px] border border-line-2 p-1.5 shadow-[0_40px_120px_-40px_rgba(99,102,241,.5)]">
                       <SliderCompare before={sa} after={sb} beforeLabel={labelFor(a)} afterLabel={labelFor(b)} beforeRequested={a} afterRequested={b} />
                     </div>
                   )}

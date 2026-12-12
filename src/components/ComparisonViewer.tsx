@@ -73,7 +73,7 @@ export function SliderCompare({ before, after, beforeLabel, afterLabel, beforeRe
 
       {/* divider */}
       <div className="pointer-events-none absolute inset-y-0" style={{ left: `${pos}%` }}>
-        <div className="absolute inset-y-0 -left-px w-[2px] bg-gradient-to-b from-violet-2 via-white to-volt shadow-[0_0_20px_#a3121e,0_0_40px_#790b13]" />
+        <div className="absolute inset-y-0 -left-px w-[2px] bg-gradient-to-b from-violet-2 via-white to-volt shadow-[0_0_20px_#38bdf8,0_0_40px_#6366f1]" />
         <div
           role="slider"
           tabIndex={0}
@@ -82,7 +82,7 @@ export function SliderCompare({ before, after, beforeLabel, afterLabel, beforeRe
           aria-valuemax={100}
           aria-valuenow={Math.round(pos)}
           onKeyDown={key}
-          className={`absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-void/80 shadow-[0_0_30px_rgba(163,18,30,.9)] backdrop-blur transition-transform ${dragging ? 'scale-110' : ''}`}
+          className={`absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-void/80 shadow-[0_0_30px_rgba(56,189,248,.8)] backdrop-blur transition-transform ${dragging ? 'scale-110' : ''}`}
         >
           <MoveHorizontal size={18} />
         </div>

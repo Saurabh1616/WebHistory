@@ -28,7 +28,7 @@ export const CURATED_SITES: CuratedSite[] = [
   { name: 'Miniclip', url: 'miniclip.com', glyph: 'mc', color: '#ffc93c', founded: 2001, categories: ['gaming', 'retro'], description: 'A Flash-games playground that ate countless school computer-lab hours.' },
   { name: 'IGN', url: 'ign.com', glyph: 'IGN', color: '#ff3b3b', founded: 1996, categories: ['gaming'], description: 'Gaming news since 1996 — browse the era of screenshots measured in kilobytes.' },
   { name: 'Newgrounds', url: 'newgrounds.com', glyph: 'NG', color: '#ff8a1f', founded: 1996, categories: ['gaming', 'retro'], description: 'The home of Flash animation and indie games for an entire generation.' },
-  { name: 'Space Jam', url: 'spacejam.com', glyph: '✦', color: '#a3121e', founded: 1996, categories: ['retro', 'early-internet'], description: 'The 1996 movie site that stayed online unchanged for decades — a living fossil.' },
+  { name: 'Space Jam', url: 'spacejam.com', glyph: '✦', color: '#6366f1', founded: 1996, categories: ['retro', 'early-internet'], description: 'The 1996 movie site that stayed online unchanged for decades — a living fossil.' },
   { name: 'Netscape', url: 'netscape.com', glyph: 'N', color: '#2fd0c4', founded: 1996, categories: ['early-internet', 'forgotten'], description: 'The browser company that kicked off the dot-com boom.' },
 ];
 

@@ -108,7 +108,7 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
         <div>
           <div className="label mb-1">Destination year</div>
           <div className="flex items-end gap-4">
-            <span className="[filter:drop-shadow(0_0_18px_rgba(163,18,30,.7))_drop-shadow(0_0_40px_rgba(121,11,19,.35))]">
+            <span className="[filter:drop-shadow(0_0_18px_rgba(56,189,248,.6))_drop-shadow(0_0_40px_rgba(99,102,241,.4))]">
               <RollingYear year={shown} className="font-display text-6xl font-bold leading-none tracking-tighter sm:text-7xl" />
             </span>
             <div className="pb-2">
@@ -154,7 +154,7 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
             <div className="absolute inset-x-0 bottom-8 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
             {/* selected range glow */}
             <motion.div
-              className="absolute bottom-8 h-px bg-gradient-to-r from-violet to-volt shadow-[0_0_12px_#a3121e]"
+              className="absolute bottom-8 h-px bg-gradient-to-r from-violet to-volt shadow-[0_0_12px_#38bdf8]"
               style={{ left: 0 }}
               animate={{ width: `${pct(shown)}%` }}
               transition={{ type: 'spring', stiffness: 300, damping: 35 }}
@@ -170,8 +170,8 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
                   <motion.div
                     className={`w-[6px] rounded-full ${c ? '' : 'bg-white/10'}`}
                     style={{
-                      background: c ? (active ? 'linear-gradient(to top,#790b13,#ffcfb0,#fff)' : 'linear-gradient(to top,rgba(121,11,19,.35),rgba(163,18,30,.7))') : undefined,
-                      boxShadow: active ? '0 0 18px #a3121e, 0 0 40px #790b13' : undefined,
+                      background: c ? (active ? 'linear-gradient(to top,#4f46e5,#22d3ee,#f4f7ff)' : 'linear-gradient(to top,rgba(99,102,241,.3),rgba(56,189,248,.65))') : undefined,
+                      boxShadow: active ? '0 0 18px #38bdf8, 0 0 40px #6366f1' : undefined,
                     }}
                     initial={{ height: 0 }}
                     animate={{ height: active ? h + 8 : h, opacity: active || hoverYear === y ? 1 : near ? 0.9 : 0.6 }}
@@ -202,8 +202,8 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
               transition={{ type: 'spring', stiffness: 420, damping: 36 }}
             >
               <div className="h-full w-px bg-gradient-to-b from-transparent via-white to-white" />
-              <div className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border border-white bg-violet shadow-[0_0_20px_#a3121e]" />
-              <div className="absolute -bottom-1 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-void shadow-[0_0_24px_rgba(163,18,30,1)]">
+              <div className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border border-white bg-violet shadow-[0_0_20px_#38bdf8]" />
+              <div className="absolute -bottom-1 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-void shadow-[0_0_24px_rgba(56,189,248,.9)]">
                 <div className="m-[3px] h-[10px] w-[10px] rounded-full bg-gradient-to-br from-violet-2 to-volt" />
               </div>
             </motion.div>

@@ -65,7 +65,7 @@ export function Hero() {
           <h1 className="font-display text-[12.5vw] font-bold leading-[0.86] tracking-[-0.06em] sm:text-[12vw] lg:text-[7.4vw] 2xl:text-[124px]">
             <span className="sr-only">The internet. Through time.</span>
             <SplitLine text="THE INTERNET." />
-            <SplitLine text="THROUGH TIME." delay={0.35} className="text-gradient [filter:drop-shadow(0_0_28px_rgba(163,18,30,.45))]" />
+            <SplitLine text="THROUGH TIME." delay={0.35} className="text-gradient [filter:drop-shadow(0_0_28px_rgba(56,189,248,.4))]" />
           </h1>
 
           <motion.p

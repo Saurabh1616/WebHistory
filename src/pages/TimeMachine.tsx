@@ -223,7 +223,7 @@ export default function TimeMachine() {
               <div className="grid gap-5 sm:grid-cols-2 xl:col-span-4 xl:grid-cols-1 xl:content-start">
                 <Panel className="p-5">
                   <PanelLabel className="mb-4">
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_8px_#e9c07a]" /> Snapshot telemetry
+                    <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_8px_#34d399]" /> Snapshot telemetry
                   </PanelLabel>
                   {shown ? (
                     <motion.div key={shown.timestamp} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>

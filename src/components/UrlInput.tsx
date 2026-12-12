@@ -36,7 +36,7 @@ export function UrlInput({ initial = '', onSubmit, size = 'lg', children, autoFo
     <form onSubmit={submit} noValidate className="w-full">
       <div
         className={`relative flex flex-col gap-2 rounded-[28px] border p-2 transition-all duration-500 sm:flex-row sm:items-center ${
-          focused ? 'border-violet/70 bg-black/70 shadow-[0_0_0_4px_rgba(163,18,30,.12),0_0_80px_-10px_rgba(163,18,30,.6)]' : 'border-line-2 bg-black/50'
+          focused ? 'border-cyan/70 bg-black/70 shadow-[0_0_0_4px_rgba(56,189,248,.14),0_0_80px_-10px_rgba(99,102,241,.6)]' : 'border-line-2 bg-black/50'
         } ${error ? '!border-danger/70' : ''} backdrop-blur-xl`}
       >
         {/* animated focus beam */}

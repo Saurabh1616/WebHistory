@@ -38,7 +38,7 @@ export function MissionControl() {
             <div className="flex items-start justify-between">
               <h3 className="font-display text-4xl font-bold tracking-tight">Time machine</h3>
               <span className="flex items-center gap-2 font-mono text-sm text-signal">
-                <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_10px_#e9c07a]" /> online
+                <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_10px_#34d399]" /> online
               </span>
             </div>
             <div className="pointer-events-none absolute -bottom-36 -left-36 opacity-50">
@@ -64,7 +64,7 @@ export function MissionControl() {
                 <div className="flex items-center justify-between py-3">
                   <dt className="text-soft">Frame-bust shield</dt>
                   <dd>
-                    <span className="flex h-6 w-11 items-center rounded-full bg-signal p-0.5 shadow-[0_0_14px_-2px_#e9c07a]" aria-label="On">
+                    <span className="flex h-6 w-11 items-center rounded-full bg-signal p-0.5 shadow-[0_0_14px_-2px_#34d399]" aria-label="On">
                       <span className="ml-auto h-5 w-5 rounded-full bg-white" />
                     </span>
                   </dd>
@@ -81,7 +81,7 @@ export function MissionControl() {
         ].map((f, i) => (
           <motion.div key={f.title} {...reveal} transition={{ duration: 0.8, delay: 0.1 + i * 0.08 }} className="md:col-span-3 lg:col-span-3">
             <Panel className="flex h-full flex-col p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet/40 bg-violet/15 text-violet-2 shadow-[0_0_30px_-8px_#a3121e]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet/40 bg-violet/15 text-cyan shadow-[0_0_30px_-8px_#6366f1]">
                 <f.icon size={18} />
               </div>
               <h3 className="mt-auto pt-6 font-display text-xl font-bold">{f.title}</h3>

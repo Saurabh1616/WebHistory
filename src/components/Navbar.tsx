@@ -75,7 +75,7 @@ export function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet/40 to-volt/30 shadow-[0_0_24px_-6px_rgba(163,18,30,.9)]"
+                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet/45 to-volt/30 shadow-[0_0_24px_-6px_rgba(56,189,248,.75)]"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -92,7 +92,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <div className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_10px_#e9c07a]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_10px_#34d399]" />
             <UtcClock />
           </div>
           <button className="icon-btn md:hidden" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>

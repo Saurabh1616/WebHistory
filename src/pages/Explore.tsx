@@ -47,7 +47,7 @@ export default function Explore() {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter destinations…"
             aria-label="Filter destinations"
-            className="w-full rounded-full border border-line-2 bg-black/50 py-3 pl-11 pr-4 font-mono text-sm backdrop-blur placeholder:text-mute focus:border-violet/70 focus:outline-none focus:shadow-[0_0_40px_-10px_#a3121e]"
+            className="w-full rounded-full border border-line-2 bg-black/50 py-3 pl-11 pr-4 font-mono text-sm backdrop-blur placeholder:text-mute focus:border-cyan/70 focus:outline-none focus:shadow-[0_0_40px_-10px_#38bdf8]"
           />
         </form>
       </div>
@@ -62,7 +62,7 @@ export default function Explore() {
               onClick={() => setParams(c.id === 'all' ? {} : { cat: c.id }, { replace: true })}
               className={`relative rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${cat === c.id ? 'border-violet/60 text-white' : 'border-line text-mute hover:text-white'}`}
             >
-              {cat === c.id && <motion.span layoutId="cat-pill" className="absolute inset-0 -z-10 rounded-full bg-violet/25 shadow-[0_0_30px_-8px_#a3121e]" />}
+              {cat === c.id && <motion.span layoutId="cat-pill" className="absolute inset-0 -z-10 rounded-full bg-violet/25 shadow-[0_0_30px_-8px_#38bdf8]" />}
               {c.label}
             </button>
           ))}

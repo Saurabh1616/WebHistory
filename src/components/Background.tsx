@@ -42,7 +42,7 @@ export function Background() {
       star.y = (Math.random() - 0.5) * h * 2;
       star.z = Math.random() * w;
       star.pz = star.z;
-      star.hue = Math.random() < 0.6 ? 35 : 355; // ivory or crimson
+      star.hue = Math.random() < 0.6 ? 198 : 238; // ice-cyan or electric indigo
       return star;
     };
     resize();
@@ -51,7 +51,7 @@ export function Background() {
     const frame = () => {
       const target = warpRef.current ? 38 : 0.6;
       speed += (target - speed) * 0.05;
-      ctx.fillStyle = warpRef.current ? 'rgba(12,3,4,0.35)' : 'rgba(12,3,4,1)';
+      ctx.fillStyle = warpRef.current ? 'rgba(6,8,17,0.35)' : 'rgba(6,8,17,1)';
       ctx.fillRect(0, 0, w, h);
       const cx = w / 2;
       const cy = h * 0.42;
@@ -71,7 +71,7 @@ export function Background() {
         const depth = 1 - s.z / w;
         const alpha = Math.min(1, depth * 1.2) * (warpRef.current ? 0.9 : 0.55);
         ctx.strokeStyle =
-          s.hue === 35 ? `hsla(35, 100%, ${88 + depth * 6}%, ${alpha})` : `hsla(355, 85%, ${45 + depth * 20}%, ${alpha})`;
+          s.hue === 198 ? `hsla(198, 95%, ${82 + depth * 10}%, ${alpha})` : `hsla(238, 88%, ${64 + depth * 18}%, ${alpha})`;
         ctx.lineWidth = Math.max(0.4, depth * 2);
         ctx.beginPath();
         ctx.moveTo(px, py);
@@ -82,7 +82,7 @@ export function Background() {
     };
 
     if (reduced) {
-      ctx.fillStyle = '#0c0304';
+      ctx.fillStyle = '#060811';
       ctx.fillRect(0, 0, w, h);
     } else {
       raf = requestAnimationFrame(frame);
@@ -121,11 +121,11 @@ export function Background() {
       <div className="bg-grid absolute inset-0" />
       <div
         className="absolute -top-[30%] left-1/2 h-[80vh] w-[120vw] -translate-x-1/2 rounded-[100%] opacity-60 blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, rgba(163,18,30,.22), rgba(121,11,19,.08) 60%, transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(99,102,241,.22), rgba(34,211,238,.08) 60%, transparent)' }}
       />
       <div
         className="absolute inset-0 hidden md:block"
-        style={{ background: 'radial-gradient(500px circle at var(--mx) var(--my), rgba(163,18,30,0.09), transparent 60%)' }}
+        style={{ background: 'radial-gradient(500px circle at var(--mx) var(--my), rgba(56,189,248,0.08), transparent 60%)' }}
       />
       <div className="bg-noise absolute inset-0" />
     </div>
