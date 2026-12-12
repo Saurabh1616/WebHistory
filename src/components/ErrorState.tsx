@@ -23,12 +23,12 @@ export function ErrorState({ error, url, onRetry, compact = false }: { error: Ar
     >
       <div className="relative mb-6">
         <div className="absolute inset-0 rounded-full bg-danger/25 blur-2xl" />
-        <div className="relative flex h-20 w-20 items-center justify-center rounded-[22px] border border-danger/40 bg-danger/10 text-danger">
+        <div className="relative flex h-20 w-20 items-center justify-center rounded-[3px] border border-danger/40 bg-danger/10 text-danger">
           <Icon size={32} strokeWidth={1.5} />
         </div>
       </div>
       <div className="label mb-2 text-danger/80">{c.code}</div>
-      <h2 className="font-display text-3xl font-bold tracking-tight">{c.title}</h2>
+      <h2 className="font-display text-3xl  tracking-tight">{c.title}</h2>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-soft">{error.message}</p>
       {error.kind === 'not-archived' && (
         <p className="mt-2 max-w-md text-xs text-mute">

@@ -25,7 +25,7 @@ function NotFound() {
   return (
     <div className="flex min-h-[100svh] flex-col items-center justify-center px-6 text-center">
       <div className="label mb-3 text-danger">ERR_404 · lost in time</div>
-      <h1 className="font-display text-6xl font-bold tracking-tighter sm:text-8xl">
+      <h1 className="font-display text-6xl  tracking-tighter sm:text-8xl">
         This page <span className="text-outline">never</span> existed.
       </h1>
       <p className="mt-4 text-soft">Not even the Wayback Machine has a copy.</p>
@@ -44,13 +44,13 @@ function Footer() {
           <LogoMark size={28} />
           <div className="text-xs text-mute">
             Internet Time Machine · snapshots courtesy of the{' '}
-            <a href="https://web.archive.org/" target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-white hover:underline">
+            <a href="https://web.archive.org/" target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-ink hover:underline">
               Internet Archive Wayback Machine
             </a>
             . Independent project, not affiliated with the Internet Archive.
           </div>
         </div>
-        <a href="https://archive.org/donate" target="_blank" rel="noreferrer" className="chip shrink-0 hover:border-violet/60 hover:text-white">
+        <a href="https://archive.org/donate" target="_blank" rel="noreferrer" className="chip shrink-0 hover:border-accent/50 hover:text-ink">
           Support the Archive
         </a>
       </div>

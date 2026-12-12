@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="label mb-4 text-violet-2">Ready when you are</div>
-            <h2 className="font-display text-5xl font-bold leading-[0.9] tracking-tighter sm:text-8xl">
+            <h2 className="font-display text-5xl  leading-[0.9] tracking-tighter sm:text-8xl">
               Pick a year.
               <br />
               <span className="text-gradient">Go.</span>

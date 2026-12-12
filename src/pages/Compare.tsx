@@ -63,7 +63,7 @@ export default function Compare() {
           </UrlInput>
           <div className="mt-6 flex flex-wrap gap-2">
             {CURATED_SITES.slice(0, 8).map((s) => (
-              <button key={s.url} className="chip hover:border-violet/60 hover:text-white" onClick={() => setParams({ url: s.url, a: '2005', b: 'latest', mode: 'slider' })}>
+              <button key={s.url} className="chip hover:border-accent/50 hover:text-ink" onClick={() => setParams({ url: s.url, a: '2005', b: 'latest', mode: 'slider' })}>
                 {s.name}
               </button>
             ))}
@@ -80,7 +80,7 @@ export default function Compare() {
           <SiteGlyph url={url} size={52} />
           <div className="min-w-0">
             <div className="label">Website evolution</div>
-            <h1 className="truncate font-display text-3xl font-bold tracking-tight sm:text-4xl">{url}</h1>
+            <h1 className="truncate font-display text-3xl  tracking-tight sm:text-4xl">{url}</h1>
           </div>
         </div>
         <div className="shrink-0 lg:ml-auto lg:w-[420px]">
@@ -102,7 +102,7 @@ export default function Compare() {
         <>
           {/* Controls */}
           <Panel className="mb-5 flex flex-col gap-4 p-4 md:flex-row md:items-center">
-            <div className="flex gap-1 rounded-full border border-line bg-black/40 p-1" role="tablist" aria-label="Comparison mode">
+            <div className="flex gap-1 rounded-full border border-line bg-paper-3 p-1" role="tablist" aria-label="Comparison mode">
               {(
                 [
                   ['slider', 'Slider', SplitSquareHorizontal],
@@ -115,9 +115,9 @@ export default function Compare() {
                   role="tab"
                   aria-selected={mode === m}
                   onClick={() => set({ mode: m })}
-                  className={`relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.14em] ${mode === m ? 'text-white' : 'text-mute hover:text-white'}`}
+                  className={`relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] ${mode === m ? 'text-paper-3' : 'text-mute hover:text-ink'}`}
                 >
-                  {mode === m && <motion.span layoutId="cmp-mode" className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet/50 to-volt/40" />}
+                  {mode === m && <motion.span layoutId="cmp-mode" className="absolute inset-0 -z-10 rounded-full bg-accent" />}
                   <Icon size={14} /> <span className="hidden sm:inline">{label}</span>
                 </button>
               ))}
@@ -140,7 +140,7 @@ export default function Compare() {
               {mode === 'slider' && (
                 <Resolve states={[snapA, snapB]} url={url} height="h-[74vh] min-h-[460px]">
                   {([sa, sb]) => (
-                    <div className="h-[74vh] min-h-[460px] rounded-[22px] border border-line-2 p-1.5 shadow-[0_40px_120px_-40px_rgba(99,102,241,.5)]">
+                    <div className="h-[74vh] min-h-[460px] rounded-[3px] border border-line-2 p-1.5">
                       <SliderCompare before={sa} after={sb} beforeLabel={labelFor(a)} afterLabel={labelFor(b)} beforeRequested={a} afterRequested={b} />
                     </div>
                   )}
@@ -193,7 +193,7 @@ function Header() {
   return (
     <div className="text-center">
       <PanelLabel className="mb-4 justify-center text-violet-2">Website evolution</PanelLabel>
-      <h1 className="font-display text-5xl font-bold tracking-tighter sm:text-7xl">
+      <h1 className="font-display text-5xl  tracking-tighter sm:text-7xl">
         Then <span className="text-outline">vs</span> <span className="text-gradient">now.</span>
       </h1>
       <p className="mx-auto mt-4 max-w-lg text-soft">Wipe between two eras of the same website, view them side by side, or watch two decades unfold in a grid.</p>
@@ -203,12 +203,12 @@ function Header() {
 
 function YearSelect({ label, value, years, onChange }: { label: string; value: Pick; years: number[]; onChange: (v: Pick) => void }) {
   return (
-    <label className="flex items-center gap-2 rounded-full border border-line bg-black/40 py-1 pl-4 pr-1">
+    <label className="flex items-center gap-2 rounded-full border border-line bg-paper-3 py-1 pl-4 pr-1">
       <span className="label">{label}</span>
       <select
         value={String(value)}
         onChange={(e) => onChange(e.target.value === 'latest' ? 'latest' : Number(e.target.value))}
-        className="cursor-pointer rounded-full bg-violet/20 px-3 py-1.5 font-mono text-sm text-white outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-violet-2"
+        className="cursor-pointer border-b border-ink bg-transparent px-2 py-1 font-display text-xl italic text-accent outline-none focus-visible:ring-2 focus-visible:ring-violet-2"
       >
         {typeof value === 'number' && !years.includes(value) && <option value={value}>{value} (no captures)</option>}
         {years.map((y) => (

@@ -1,111 +1,100 @@
 import { motion } from 'framer-motion';
+import { MAX_YEAR, MIN_YEAR } from '../utils/time';
+
+const SPAN = MAX_YEAR - MIN_YEAR; // 30 years
+const START = -150; // degrees: dial reads clockwise from lower-left…
+const SWEEP = 300; // …to lower-right, like a gauge
+
+const angleFor = (year: number) => START + ((year - MIN_YEAR) / SPAN) * SWEEP;
+const polar = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return { x: 200 + r * Math.cos(a), y: 200 + r * Math.sin(a) };
+};
 
 /**
- * The time portal: rotating octagonal rings, a warp tunnel of expanding rings
- * and a glowing singularity. Pure SVG + CSS transforms (GPU-friendly).
+ * The chronometer: an engraved, instrument-style dial marked 1996–2026.
+ * Pass `year` and the burgundy hand swings to it; omit it and the hand
+ * sweeps continuously (used while loading).
  */
-export function Portal({ size = 520, intensity = 1, label }: { size?: number; intensity?: number; label?: string }) {
-  const oct = (r: number, rot = 0) =>
-    Array.from({ length: 8 }, (_, i) => {
-      const a = (Math.PI / 4) * i + Math.PI / 8 + rot;
-      return `${200 + r * Math.cos(a)},${200 + r * Math.sin(a)}`;
-    }).join(' ');
-
-  const ticks = Array.from({ length: 96 }, (_, i) => i);
+export function Portal({ size = 520, year, label }: { size?: number | string; year?: number; intensity?: number; label?: string }) {
+  const years = Array.from({ length: SPAN + 1 }, (_, i) => MIN_YEAR + i);
+  const minor = Array.from({ length: SPAN * 4 + 1 }, (_, i) => START + (i / (SPAN * 4)) * SWEEP);
 
   return (
-    <div className="pointer-events-none relative select-none" style={{ width: size, height: size }} aria-hidden="true">
-      {/* outer bloom */}
-      <div
-        className="absolute inset-[8%] rounded-full blur-3xl animate-pulse-glow"
-        style={{ background: `radial-gradient(circle, rgba(99,102,241,${0.5 * intensity}) 0%, rgba(34,211,238,${0.25 * intensity}) 42%, transparent 70%)` }}
-      />
-      {/* warp tunnel */}
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full [mask-image:radial-gradient(circle,#000_45%,transparent_70%)]">
-        {Array.from({ length: 7 }, (_, i) => (
-          <div
-            key={i}
-            className="absolute aspect-square w-[70%] rounded-full border animate-warp"
-            style={{
-              animationDelay: `${(i * 2.8) / 7}s`,
-              borderColor: i % 2 ? 'rgba(200,220,255,.32)' : 'rgba(56,189,248,.42)',
-              boxShadow: '0 0 30px rgba(99,102,241,.25), inset 0 0 30px rgba(34,211,238,.18)',
-            }}
-          />
-        ))}
-      </div>
+    <div className="pointer-events-none relative aspect-square select-none" style={{ width: size, maxWidth: '100%' }} aria-hidden="true">
+      <svg viewBox="0 0 400 400" className="h-full w-full overflow-visible text-ink">
+        {/* bezel */}
+        <circle cx="200" cy="200" r="196" fill="#f7f2e9" stroke="currentColor" strokeWidth="1" />
+        <circle cx="200" cy="200" r="188" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth=".75" />
 
-      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full overflow-visible">
-        <defs>
-          <radialGradient id="core" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#f4f7ff" />
-            <stop offset="35%" stopColor="#bae6fd" />
-            <stop offset="70%" stopColor="#6366f1" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="ring-a" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#22d3ee" />
-            <stop offset="0.5" stopColor="#a5b4fc" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#6366f1" />
-          </linearGradient>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
+        {/* slowly rotating outer guilloché ring */}
+        <g className="animate-spin-slow" style={{ transformOrigin: '200px 200px' }}>
+          <circle cx="200" cy="200" r="178" fill="none" stroke="currentColor" strokeOpacity=".28" strokeWidth=".75" strokeDasharray="1 5" />
+        </g>
 
-        {/* dial ticks */}
-        <g className="origin-center animate-spin-rev" style={{ transformBox: 'view-box', transformOrigin: '200px 200px' }}>
-          {ticks.map((i) => {
-            const a = (i / ticks.length) * Math.PI * 2;
-            const long = i % 8 === 0;
-            const r1 = 186;
-            const r2 = long ? 172 : 180;
+        {/* minor ticks (quarter years) */}
+        {minor.map((deg, i) => {
+          const a = polar(166, deg);
+          const b = polar(i % 4 === 0 ? 152 : 160, deg);
+          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="currentColor" strokeOpacity={i % 4 === 0 ? 0.9 : 0.35} strokeWidth={i % 4 === 0 ? 1.1 : 0.6} />;
+        })}
+
+        {/* year numerals every 5 years */}
+        {years
+          .filter((y) => (y - MIN_YEAR) % 5 === 0)
+          .map((y) => {
+            const p = polar(134, angleFor(y));
+            const active = year !== undefined && Math.abs(y - year) < 0.5;
             return (
-              <line
-                key={i}
-                x1={200 + r1 * Math.cos(a)}
-                y1={200 + r1 * Math.sin(a)}
-                x2={200 + r2 * Math.cos(a)}
-                y2={200 + r2 * Math.sin(a)}
-                stroke={long ? 'rgba(56,189,248,.8)' : 'rgba(200,220,255,.18)'}
-                strokeWidth={long ? 2 : 1}
-              />
+              <text
+                key={y}
+                x={p.x}
+                y={p.y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fontFamily="IBM Plex Mono, monospace"
+                fontSize="11"
+                fill={active ? '#790b13' : 'currentColor'}
+                fillOpacity={active ? 1 : 0.75}
+              >
+                {y}
+              </text>
             );
           })}
-        </g>
 
-        <g className="animate-spin-slow" style={{ transformOrigin: '200px 200px' }} filter="url(#glow)">
-          <polygon points={oct(150)} fill="none" stroke="url(#ring-a)" strokeWidth="2.5" />
-          <circle cx={200 + 150} cy={200} r="4" fill="#38bdf8" />
-        </g>
-        <g className="animate-spin-rev" style={{ transformOrigin: '200px 200px' }}>
-          <polygon points={oct(122, Math.PI / 8)} fill="none" stroke="rgba(200,220,255,.22)" strokeWidth="1.5" strokeDasharray="6 10" />
-        </g>
-        <g className="animate-spin-slow" style={{ transformOrigin: '200px 200px', animationDuration: '14s' }}>
-          <circle cx="200" cy="200" r="98" fill="none" stroke="rgba(99,102,241,.55)" strokeWidth="1" strokeDasharray="2 6" />
-          <path d="M 200 102 A 98 98 0 0 1 298 200" fill="none" stroke="#22d3ee" strokeWidth="3" strokeLinecap="round" filter="url(#glow)" />
-        </g>
+        {/* inner engraving */}
+        <circle cx="200" cy="200" r="112" fill="none" stroke="currentColor" strokeOpacity=".2" strokeWidth=".75" />
+        <circle cx="200" cy="200" r="70" fill="none" stroke="currentColor" strokeOpacity=".2" strokeWidth=".75" strokeDasharray="2 3" />
+        <line x1="200" y1="96" x2="200" y2="304" stroke="currentColor" strokeOpacity=".12" strokeWidth=".75" />
+        <line x1="96" y1="200" x2="304" y2="200" stroke="currentColor" strokeOpacity=".12" strokeWidth=".75" />
 
-        <circle cx="200" cy="200" r="74" fill="url(#core)" opacity={0.35 * intensity + 0.2} />
-        <circle cx="200" cy="200" r="46" fill="none" stroke="#f4f7ff" strokeWidth="9" filter="url(#glow)" />
-        <motion.circle
-          cx="200"
-          cy="200"
-          r="26"
-          fill="#f4f7ff"
-          filter="url(#glow)"
-          animate={{ r: [24, 28, 24] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-        />
+        {/* sub-dial caption */}
+        <text x="200" y="352" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" letterSpacing="2" fill="currentColor" fillOpacity=".55">
+          {label ? label.toUpperCase() : 'WAYBACK · CHRONOMETER'}
+        </text>
+        {year !== undefined && (
+          <text x="200" y="300" textAnchor="middle" fontFamily="Instrument Serif, serif" fontStyle="italic" fontSize="34" fill="#790b13">
+            {year}
+          </text>
+        )}
+
+        {/* hand */}
+        <motion.g
+          style={{ transformOrigin: '200px 200px' }}
+          initial={{ rotate: START }}
+          animate={year !== undefined ? { rotate: angleFor(year) } : { rotate: [START, START + SWEEP] }}
+          transition={
+            year !== undefined
+              ? { type: 'spring', stiffness: 70, damping: 12, mass: 0.9 }
+              : { duration: 2.2, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }
+          }
+        >
+          <line x1="200" y1="228" x2="200" y2="58" stroke="#790b13" strokeWidth="2.25" strokeLinecap="round" />
+          <polygon points="200,46 195,64 205,64" fill="#790b13" />
+        </motion.g>
+        <circle cx="200" cy="200" r="7" fill="currentColor" />
+        <circle cx="200" cy="200" r="2.5" fill="#f7f2e9" />
       </svg>
-
-      {label && (
-        <div className="absolute inset-x-0 bottom-[6%] text-center font-mono text-[11px] uppercase tracking-[0.3em] text-violet-2/80">{label}</div>
-      )}
     </div>
   );
 }

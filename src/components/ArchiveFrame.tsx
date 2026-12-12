@@ -66,7 +66,7 @@ export function ArchiveFrame({ src, externalHref, title, virtualWidth, interacti
           onLoaded?.();
         }}
         style={frameStyle}
-        className={`block border-0 transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'} ${interactive ? '' : 'pointer-events-none'}`}
+        className={`block border-0 transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'} ${interactive ? '' : 'pointer-events-none'}`}
         tabIndex={interactive ? 0 : -1}
       />
 
@@ -74,22 +74,25 @@ export function ArchiveFrame({ src, externalHref, title, virtualWidth, interacti
         {!loaded && (
           <motion.div
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.5 } }}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden bg-ink"
+            exit={{ opacity: 0, transition: { duration: 0.4 } }}
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden bg-paper-2"
           >
-            <div className="scanlines absolute inset-0 opacity-60" />
-            <div className="absolute inset-x-0 top-0 h-1/3 animate-scan bg-gradient-to-b from-transparent via-violet/15 to-transparent" />
-            <div className="relative flex h-14 w-14 items-center justify-center">
-              <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-violet-2 border-r-volt" />
-              <span className="absolute inset-2 animate-[spin-rev_1.6s_linear_infinite] rounded-full border border-dashed border-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_20px_white]" />
+            <div className="scanlines absolute inset-0" />
+            <div className="relative h-px w-40 overflow-hidden bg-ink/15">
+              <div className="h-full w-2/5 animate-[progress_1.1s_cubic-bezier(.6,0,.4,1)_infinite] bg-accent" />
             </div>
             <div className="relative text-center">
-              <div className="label text-violet-2">Materialising snapshot</div>
+              <div className="font-display text-2xl italic text-ink">Developing the print…</div>
+              <div className="label mt-1">Retrieving capture from the archive</div>
               {slow && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 max-w-xs px-4 text-xs leading-relaxed text-mute">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 max-w-xs px-4 text-[13px] leading-relaxed text-soft">
                   This capture is slow to load — archived pages can be heavy or partially broken.
-                  <a href={externalHref} target="_blank" rel="noreferrer" className="pointer-events-auto mt-3 flex items-center justify-center gap-1.5 text-violet-2 hover:text-white">
+                  <a
+                    href={externalHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pointer-events-auto mt-3 flex items-center justify-center gap-1.5 font-medium text-accent underline underline-offset-4 hover:text-ink"
+                  >
                     Open archived site in new tab <ExternalLink size={12} />
                   </a>
                 </motion.div>

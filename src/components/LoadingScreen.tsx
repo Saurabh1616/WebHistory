@@ -34,18 +34,18 @@ export function LoadingScreen({ url, targetYear }: { url: string; targetYear?: n
       <div className="relative">
         <Portal size={300} intensity={1.3} />
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="mt-[230px] font-display text-5xl font-bold tabular-nums text-glow">{year}</span>
+          <span className="mt-[230px] font-display text-5xl  tabular-nums">{year}</span>
         </div>
       </div>
       <div className="text-center">
         <div className="label mb-2 text-violet-2">Time travel in progress</div>
-        <div className="max-w-[80vw] truncate font-mono text-lg text-white">{url}</div>
+        <div className="max-w-[80vw] truncate font-mono text-lg text-ink">{url}</div>
         <motion.div key={line} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 font-mono text-xs text-mute">
           › {LINES[line]}…
         </motion.div>
       </div>
-      <div className="h-1 w-64 overflow-hidden rounded-full bg-white/5">
-        <div className="h-full w-1/3 animate-[shimmer_1.4s_linear_infinite] rounded-full bg-gradient-to-r from-violet via-cyan to-volt bg-[length:200%_100%]" />
+      <div className="h-1 w-64 overflow-hidden rounded-full bg-ink/5">
+        <div className="h-full w-1/3 animate-[shimmer_1.4s_linear_infinite] rounded-full bg-accent bg-[length:200%_100%]" />
       </div>
     </div>
   );
@@ -55,7 +55,7 @@ export function LoadingScreen({ url, targetYear }: { url: string; targetYear?: n
 export function Spinner({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
     <span
-      className={`inline-block animate-spin rounded-full border-2 border-white/10 border-t-violet-2 ${className}`}
+      className={`inline-block animate-spin rounded-full border-2 border-ink/10 border-t-violet-2 ${className}`}
       style={{ width: size, height: size }}
       role="status"
       aria-label="Loading"

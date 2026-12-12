@@ -59,7 +59,7 @@ export default function Viewer() {
         </button>
         <div className="min-w-0">
           <div className="label">Archived viewer</div>
-          <div className="truncate font-display text-lg font-bold">
+          <div className="truncate font-display text-lg ">
             {url} <span className="text-mute">·</span> <span className="text-gradient">{shown ? yearOf(shown.timestamp) : year}</span>
             {shown && <span className="ml-2 font-mono text-xs font-normal text-mute">{formatTs(shown.timestamp)}</span>}
           </div>

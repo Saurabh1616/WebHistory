@@ -33,7 +33,7 @@ export function SnapshotCalendar({ year, yearSummary, snapshots, current, onPick
     <div>
       <div className="mb-3 flex items-center justify-between">
         <div className="label">Captures by month · {year}</div>
-        <label className="relative flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-soft hover:border-violet/60 hover:text-white">
+        <label className="relative flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-soft hover:border-accent/50 hover:text-ink">
           <CalendarDays size={12} /> Pick date
           <input
             type="date"
@@ -65,13 +65,13 @@ export function SnapshotCalendar({ year, yearSummary, snapshots, current, onPick
             >
               <div className="flex h-[52px] w-full items-end justify-center">
                 <motion.div
-                  className={`w-full max-w-[14px] rounded-[4px] ${active ? 'bg-gradient-to-t from-violet to-volt shadow-[0_0_14px_#38bdf8]' : available ? 'bg-violet/45 group-hover:bg-cyan/75' : 'bg-white/5'}`}
+                  className={`w-full max-w-[14px] rounded-[4px] ${active ? 'bg-accent' : available ? 'bg-ink/25 group-hover:bg-ink/60' : 'bg-ink/5'}`}
                   initial={{ height: 0 }}
                   animate={{ height: h }}
                   transition={{ type: 'spring', stiffness: 200, damping: 22, delay: i * 0.02 }}
                 />
               </div>
-              <span className={`text-[9px] uppercase ${active ? 'text-white' : 'text-mute'}`}>{m[0]}</span>
+              <span className={`text-[9px] uppercase ${active ? 'text-ink' : 'text-mute'}`}>{m[0]}</span>
             </button>
           );
         })}
@@ -93,8 +93,8 @@ export function SnapshotCalendar({ year, yearSummary, snapshots, current, onPick
               onClick={() => onPick(s)}
               aria-pressed={active}
               title={`${s.timestamp} · HTTP ${s.status}`}
-              className={`h-8 min-w-8 rounded-lg border px-1.5 font-mono text-[11px] tabular-nums transition-all ${
-                active ? 'border-cyan bg-violet/30 text-white shadow-[0_0_16px_-2px_#38bdf8]' : 'border-line text-soft hover:border-cyan/50 hover:bg-violet/15'
+              className={`h-8 min-w-8 rounded-[2px] border px-1.5 font-mono text-[11px] tabular-nums transition-all ${
+                active ? 'border-accent bg-accent text-paper-3' : 'border-line-2 text-soft hover:border-ink hover:text-ink'
               }`}
             >
               {Number(s.timestamp.slice(6, 8))}

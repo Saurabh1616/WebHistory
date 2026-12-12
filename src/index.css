@@ -1,44 +1,50 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Palette: deep obsidian midnight #060811 + electric indigo #6366f1 + luminous cyan #22d3ee */
-  --color-white: #f4f7ff;
-  --color-burgundy: #4f46e5;
-  --color-ivory: #f4f7ff;
-  --color-void: #060811;
-  --color-ink: #0a0e1c;
-  --color-panel: #0f1528;
-  --color-panel-2: #161e38;
-  --color-line: rgba(200, 220, 255, 0.09);
-  --color-line-2: rgba(200, 220, 255, 0.16);
-  --color-mute: #7c8cab;
-  --color-soft: #c0cde4;
-  --color-violet: #6366f1;
-  --color-violet-2: #a5b4fc;
-  --color-volt: #22d3ee;
-  --color-cyan: #38bdf8;
-  --color-signal: #34d399;
-  --color-warn: #fbbf24;
-  --color-danger: #f43f5e;
+  /*
+   * Editorial archive palette
+   *   paper   #F1EADF  warm newsprint
+   *   ink     #1A1613  near-black, slightly warm
+   *   accent  #790B13  archive burgundy (the only colour)
+   */
+  --color-paper: #f1eadf;
+  --color-paper-2: #e8dfd0;
+  --color-paper-3: #f7f2e9;
+  --color-ink: #1a1613;
+  --color-accent: #790b13;
+  --color-burgundy: #790b13;
+  --color-ivory: #f7f2e9;
 
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: 'JetBrains Mono', ui-monospace, monospace;
+  /* Legacy token names, remapped so existing components inherit the new system */
+  --color-void: #f1eadf;
+  --color-panel: #f7f2e9;
+  --color-panel-2: #e8dfd0;
+  --color-line: rgba(26, 22, 19, 0.12);
+  --color-line-2: rgba(26, 22, 19, 0.22);
+  --color-mute: #7a7166;
+  --color-soft: #463f37;
+  --color-violet: #790b13;
+  --color-violet-2: #790b13;
+  --color-volt: #5a080e;
+  --color-cyan: #790b13;
+  --color-signal: #2f6b3a;
+  --color-warn: #9a5a12;
+  --color-danger: #a3231b;
 
-  --animate-spin-slow: spin 28s linear infinite;
-  --animate-spin-rev: spin-rev 40s linear infinite;
-  --animate-pulse-glow: pulse-glow 3.2s ease-in-out infinite;
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-spin-slow: spin 90s linear infinite;
+  --animate-spin-rev: spin-rev 140s linear infinite;
+  --animate-pulse-glow: none;
   --animate-scan: scan 2.4s linear infinite;
-  --animate-marquee: marquee 60s linear infinite;
-  --animate-warp: warp 2.8s cubic-bezier(0.55, 0, 1, 0.45) infinite;
+  --animate-marquee: marquee 80s linear infinite;
+  --animate-warp: none;
   --animate-shimmer: shimmer 2.2s linear infinite;
 
   @keyframes spin-rev {
     to { transform: rotate(-360deg); }
-  }
-  @keyframes pulse-glow {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.06); }
   }
   @keyframes scan {
     0% { transform: translateY(-100%); }
@@ -47,152 +53,138 @@
   @keyframes marquee {
     to { transform: translateX(-50%); }
   }
-  @keyframes warp {
-    0% { transform: scale(0.05); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: scale(1.6); opacity: 0; }
-  }
   @keyframes shimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
+  }
+  @keyframes progress {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
   }
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --mx: 50vw;
-    --my: 30vh;
+    color-scheme: light;
   }
   html {
-    background: var(--color-void);
+    background: var(--color-paper);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-void text-white font-mono antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     min-height: 100dvh;
-    font-size: 14px;
-    letter-spacing: -0.01em;
+    font-size: 15px;
     overflow-x: clip;
+    font-feature-settings: 'ss01', 'cv11';
   }
   ::selection {
-    background: rgba(99, 102, 241, 0.42);
-    color: white;
+    background: var(--color-accent);
+    color: var(--color-paper-3);
   }
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 8px;
   }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #1c2642; border-radius: 99px; border: 2px solid var(--color-void); }
-  ::-webkit-scrollbar-thumb:hover { background: #2c3b66; }
+  ::-webkit-scrollbar-thumb { background: #cfc4b2; border: 2px solid var(--color-paper); }
+  ::-webkit-scrollbar-thumb:hover { background: #b3a690; }
+
+  /* Animated active pills sit at -z-10 inside tabs; keep them inside the tab's own stacking context */
+  [role='tab'] {
+    isolation: isolate;
+  }
+
+  /* Instrument Serif ships one weight: render it as designed, never faux-bold */
+  .font-display {
+    font-weight: 400 !important;
+    letter-spacing: -0.015em !important;
+  }
 }
 
 @layer components {
-  /* Glass panel – the core surface of the dashboard */
+  /* Flat catalogue card: paper, hairline rule, no glass, no glow */
   .panel {
     position: relative;
-    background:
-      linear-gradient(180deg, rgba(200, 220, 255, 0.04), rgba(200, 220, 255, 0.008)),
-      rgba(15, 21, 40, 0.72);
-    border: 1px solid var(--color-line);
-    border-radius: 22px;
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow:
-      inset 0 1px 0 rgba(200, 220, 255, 0.06),
-      0 30px 60px -30px rgba(0, 0, 0, 0.85);
+    background: var(--color-paper-3);
+    border: 1px solid var(--color-line-2);
+    border-radius: 3px;
   }
-  /* Spotlight border that follows the cursor (set --px/--py on the element) */
-  .spotlight::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: radial-gradient(420px circle at var(--px, 50%) var(--py, 0%), rgba(56, 189, 248, 0.55), rgba(99, 102, 241, 0.3) 35%, transparent 65%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-  }
-  .spotlight:hover::before { opacity: 1; }
+  .spotlight::before { content: none; }
 
   .label {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-mute;
+    @apply font-mono text-[10.5px] uppercase tracking-[0.12em] text-mute;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line-2 bg-white/[0.03] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-soft;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line-2 bg-transparent px-3 py-1 font-mono text-[11px] text-soft transition-colors;
   }
+  .chip:hover { border-color: var(--color-ink); color: var(--color-ink); }
 
   .btn {
-    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-full font-mono text-[12px] font-medium uppercase tracking-[0.16em] transition-all duration-300 disabled:pointer-events-none disabled:opacity-40;
+    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-[3px] font-sans text-[14px] font-medium transition-colors duration-200 disabled:pointer-events-none disabled:opacity-40;
   }
   .btn-primary {
-    @apply px-6 py-3.5 text-white;
-    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #0284c7 100%);
-    box-shadow:
-      0 0 0 1px rgba(244, 247, 255, 0.16) inset,
-      0 10px 40px -10px rgba(99, 102, 241, 0.75),
-      0 0 80px -20px rgba(34, 211, 238, 0.45);
+    @apply px-6 py-3.5;
+    background: var(--color-ink);
+    color: var(--color-paper-3);
   }
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      0 0 0 1px rgba(244, 247, 255, 0.28) inset,
-      0 16px 50px -10px rgba(99, 102, 241, 0.95),
-      0 0 110px -10px rgba(34, 211, 238, 0.65);
-  }
+  .btn-primary:hover { background: var(--color-accent); }
   .btn-ghost {
-    @apply border border-line-2 bg-white/[0.03] px-5 py-3 text-soft hover:border-cyan/60 hover:bg-violet/15 hover:text-white;
+    @apply border border-ink/25 bg-transparent px-5 py-3 text-ink;
   }
-  .btn-ghost:hover { box-shadow: 0 0 40px -12px rgba(56, 189, 248, 0.65); }
+  .btn-ghost:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper-3); }
   .icon-btn {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white/[0.03] text-soft transition-all duration-200 hover:border-cyan/60 hover:bg-violet/20 hover:text-white disabled:pointer-events-none disabled:opacity-30;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-line-2 bg-transparent text-soft transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper-3 disabled:pointer-events-none disabled:opacity-30;
   }
 
-  .text-glow { text-shadow: 0 0 24px rgba(56, 189, 248, 0.55), 0 0 60px rgba(99, 102, 241, 0.4); }
+  /* Emphasis = italic serif in burgundy (replaces gradient text) */
   .text-gradient {
-    background: linear-gradient(100deg, #f4f7ff 0%, #a5b4fc 28%, #22d3ee 50%, #a5b4fc 72%, #f4f7ff 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 8s linear infinite;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-style: italic;
   }
   .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(200, 220, 255, 0.35);
+    color: var(--color-mute);
+    font-family: var(--font-display);
+    font-style: italic;
   }
+  .text-glow { text-shadow: none; }
   .skeleton {
-    background: linear-gradient(90deg, rgba(200, 220, 255, 0.03) 25%, rgba(200, 220, 255, 0.08) 50%, rgba(200, 220, 255, 0.03) 75%);
+    background: linear-gradient(90deg, rgba(26, 22, 19, 0.04) 25%, rgba(26, 22, 19, 0.09) 50%, rgba(26, 22, 19, 0.04) 75%);
     background-size: 200% 100%;
     @apply animate-shimmer;
   }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Small "rule + caption" used as section headers */
+  .kicker {
+    @apply flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-mute;
+  }
+  .kicker::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
 }
 
 /* Background layers */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(200, 220, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 220, 255, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+.bg-columns {
+  background-image: linear-gradient(90deg, rgba(26, 22, 19, 0.045) 1px, transparent 1px);
+  background-size: calc((min(100vw, 1400px) - 48px) / 6) 100%;
+  background-position: center;
 }
 .bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.045;
-  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: multiply;
 }
 .scanlines {
-  background: repeating-linear-gradient(to bottom, rgba(200, 220, 255, 0.025) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(to bottom, rgba(26, 22, 19, 0.03) 0 1px, transparent 1px 3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

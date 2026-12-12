@@ -13,10 +13,10 @@ export function SnapshotTag({ snapshot, label, requested, align = 'left' }: { sn
   const off = typeof requested === 'number' && requested !== y;
   return (
     <div className={`pointer-events-none flex flex-col gap-1 ${align === 'right' ? 'items-end text-right' : ''}`}>
-      <span className="rounded-full border border-white/15 bg-black/70 px-3 py-1 font-display text-lg font-bold backdrop-blur-md">
+      <span className="bg-ink px-3 py-0.5 font-display text-2xl italic text-paper-3">
         {label ?? y}
       </span>
-      <span className="rounded-full bg-black/70 px-2 py-0.5 font-mono text-[10px] text-soft backdrop-blur-md">
+      <span className="border border-ink/20 bg-paper-3 px-2 py-0.5 font-mono text-[10px] text-soft">
         {formatTs(snapshot.timestamp, 'short')}
         {off && <span className="text-warn"> · closest to {requested}</span>}
       </span>
@@ -52,7 +52,7 @@ export function SliderCompare({ before, after, beforeLabel, afterLabel, beforeRe
   };
 
   return (
-    <div ref={ref} className="relative h-full w-full overflow-hidden rounded-[18px] bg-ink">
+    <div ref={ref} className="relative h-full w-full overflow-hidden rounded-[3px] bg-paper-2">
       {/* after (bottom layer) */}
       <div className="absolute inset-0">
         <ArchiveFrame src={archiveUrl(after.timestamp, after.original, true)} externalHref={archiveUrl(after.timestamp, after.original)} title={`After: ${after.original} ${after.timestamp}`} virtualWidth={VW} interactive={false} />
@@ -73,7 +73,7 @@ export function SliderCompare({ before, after, beforeLabel, afterLabel, beforeRe
 
       {/* divider */}
       <div className="pointer-events-none absolute inset-y-0" style={{ left: `${pos}%` }}>
-        <div className="absolute inset-y-0 -left-px w-[2px] bg-gradient-to-b from-violet-2 via-white to-volt shadow-[0_0_20px_#38bdf8,0_0_40px_#6366f1]" />
+        <div className="absolute inset-y-0 -left-px w-[2px] bg-accent" />
         <div
           role="slider"
           tabIndex={0}
@@ -82,7 +82,7 @@ export function SliderCompare({ before, after, beforeLabel, afterLabel, beforeRe
           aria-valuemax={100}
           aria-valuenow={Math.round(pos)}
           onKeyDown={key}
-          className={`absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-void/80 shadow-[0_0_30px_rgba(56,189,248,.8)] backdrop-blur transition-transform ${dragging ? 'scale-110' : ''}`}
+          className={`absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-paper-3 transition-transform ${dragging ? 'scale-110' : ''}`}
         >
           <MoveHorizontal size={18} />
         </div>
@@ -101,7 +101,7 @@ export function SliderCompare({ before, after, beforeLabel, afterLabel, beforeRe
 /** A single labelled archived frame, used for side-by-side and grid modes. */
 export function CompareCell({ snapshot, label, requested, children }: { snapshot: Snapshot; label?: string; requested?: number | 'latest'; children?: ReactNode }) {
   return (
-    <motion.div layout className="group relative h-full w-full overflow-hidden rounded-[18px] border border-line-2 bg-ink">
+    <motion.div layout className="group relative h-full w-full overflow-hidden rounded-[3px] border border-line-2 bg-paper-2">
       <ArchiveFrame src={archiveUrl(snapshot.timestamp, snapshot.original, true)} externalHref={archiveUrl(snapshot.timestamp, snapshot.original)} title={`${snapshot.original} — ${snapshot.timestamp}`} virtualWidth={VW} />
       <div className="absolute left-3 top-3">
         <SnapshotTag snapshot={snapshot} label={label} requested={requested} />
@@ -110,7 +110,7 @@ export function CompareCell({ snapshot, label, requested, children }: { snapshot
         href={archiveUrl(snapshot.timestamp, snapshot.original)}
         target="_blank"
         rel="noreferrer"
-        className="absolute right-3 top-3 icon-btn bg-black/70 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 focus:opacity-100"
+        className="absolute right-3 top-3 icon-btn bg-paper-3 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
         aria-label="Open archived site in new tab"
       >
         <ExternalLink size={14} />

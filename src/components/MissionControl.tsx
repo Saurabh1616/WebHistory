@@ -1,167 +1,118 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Database, Layers, Shield, Zap } from 'lucide-react';
-import { Panel, PanelLabel } from './ui/Panel';
-import { LogoMark } from './Logo';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteGlyph } from './SiteGlyph';
 import { CURATED_SITES } from '../data/curated';
 import { useUserData } from '../context/UserDataContext';
 import { relativeTime } from '../utils/time';
 
 const reveal = {
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
 };
 
-/** Dashboard-style bento grid introducing the machine. */
+const STEPS = [
+  { n: 'i.', t: 'Name a website', d: 'Type any public address. We look it up in the Wayback CDX index — the same catalogue the Archive uses.' },
+  { n: 'ii.', t: 'Choose the year', d: 'Drag the timeline from 1996 to 2026. Each mark is a real count of captures, not decoration.' },
+  { n: 'iii.', t: 'Step inside', d: 'The page opens exactly as it was archived, day by day, in a sandboxed viewer you can page through.' },
+];
+
+/** "How it works" spread + the reader's own recent journeys and a short index of destinations. */
 export function MissionControl() {
-  const navigate = useNavigate();
   const { history } = useUserData();
-  const recent = history.slice(0, 4);
+  const recent = history.slice(0, 5);
 
   return (
-    <section className="relative mx-auto max-w-[1400px] px-4 py-24 sm:px-6" aria-labelledby="mc-title">
-      <motion.div {...reveal} transition={{ duration: 0.8 }} className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="mc-title" className="font-display text-4xl font-bold tracking-tighter sm:text-6xl">
-          Mission <span className="text-outline">control.</span>
+    <section className="relative mx-auto max-w-[1400px] px-4 py-28 sm:px-6" aria-labelledby="how-title">
+      <motion.div {...reveal} className="grid gap-6 border-t border-ink pt-6 lg:grid-cols-[1fr_2fr]">
+        <div className="kicker">How the machine works</div>
+        <h2 id="how-title" className="font-display text-5xl leading-[0.95] sm:text-7xl">
+          Thirty years of the web, <em className="text-accent">filed by the day.</em>
         </h2>
-        <Link to="/machine" className="btn btn-ghost">
-          Open the machine <ArrowUpRight size={14} />
-        </Link>
       </motion.div>
 
-      <div className="grid auto-rows-[minmax(180px,auto)] gap-5 md:grid-cols-6 lg:grid-cols-12">
-        {/* Machine card */}
-        <motion.div {...reveal} transition={{ duration: 0.8 }} className="md:col-span-6 lg:col-span-6 lg:row-span-2">
-          <Panel className="relative h-full overflow-hidden p-7">
-            <div className="flex items-start justify-between">
-              <h3 className="font-display text-4xl font-bold tracking-tight">Time machine</h3>
-              <span className="flex items-center gap-2 font-mono text-sm text-signal">
-                <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_10px_#34d399]" /> online
-              </span>
-            </div>
-            <div className="pointer-events-none absolute -bottom-36 -left-36 opacity-50">
-              <div className="absolute inset-10 rounded-full bg-volt/30 blur-3xl" />
-              <div className="relative animate-[spin_60s_linear_infinite]">
-                <LogoMark size={360} />
-              </div>
-            </div>
-            <div className="relative ml-auto mt-10 max-w-[300px] sm:mt-24">
-              <PanelLabel className="mb-3">Specifications</PanelLabel>
-              <dl className="divide-y divide-line text-[13px]">
-                {[
-                  ['Range', '1996 → 2026'],
-                  ['Source', 'Wayback Machine'],
-                  ['Index', 'CDX + availability API'],
-                  ['Precision', 'Single day'],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between py-3">
-                    <dt className="text-soft">{k}</dt>
-                    <dd className="font-mono text-white">{v}</dd>
-                  </div>
-                ))}
-                <div className="flex items-center justify-between py-3">
-                  <dt className="text-soft">Frame-bust shield</dt>
-                  <dd>
-                    <span className="flex h-6 w-11 items-center rounded-full bg-signal p-0.5 shadow-[0_0_14px_-2px_#34d399]" aria-label="On">
-                      <span className="ml-auto h-5 w-5 rounded-full bg-white" />
+      <ol className="mt-16 grid border-t border-line-2 md:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <motion.li
+            key={s.t}
+            {...reveal}
+            transition={{ ...reveal.transition, delay: i * 0.08 }}
+            className="border-b border-line-2 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
+          >
+            <div className="font-display text-6xl italic text-accent">{s.n}</div>
+            <h3 className="mt-6 text-xl font-semibold tracking-tight">{s.t}</h3>
+            <p className="mt-2 max-w-sm leading-relaxed text-soft">{s.d}</p>
+          </motion.li>
+        ))}
+      </ol>
+
+      <div className="mt-24 grid gap-12 lg:grid-cols-2">
+        {/* Index of destinations */}
+        <motion.div {...reveal}>
+          <div className="flex items-baseline justify-between border-b border-ink pb-3">
+            <h3 className="font-display text-3xl">Index of destinations</h3>
+            <Link to="/explore" className="label hover:text-accent">
+              All {CURATED_SITES.length} →
+            </Link>
+          </div>
+          <ul>
+            {CURATED_SITES.slice(0, 6).map((s, i) => {
+              const y = Math.max(1996, s.founded + 1);
+              return (
+                <li key={s.url}>
+                  <Link to={`/machine?url=${s.url}&year=${y}`} className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 border-b border-line-2 py-4 transition-colors hover:bg-paper-3">
+                    <span className="font-mono text-[11px] text-mute">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="text-lg font-medium">{s.name}</span>
+                      <span className="hidden font-mono text-[12px] text-mute sm:inline">{s.url}</span>
                     </span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </Panel>
+                    <span className="flex items-center gap-3">
+                      <span className="font-display text-2xl italic text-accent">{y}</span>
+                      <ArrowUpRight size={16} className="text-mute transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </motion.div>
 
-        {/* Feature cards */}
-        {[
-          { icon: Database, title: 'Real snapshots only', text: 'Every date, count and page comes from the Internet Archive — nothing is simulated.' },
-          { icon: Layers, title: 'Compare eras', text: 'Wipe between 2005 and today, or line up four decades side by side.' },
-        ].map((f, i) => (
-          <motion.div key={f.title} {...reveal} transition={{ duration: 0.8, delay: 0.1 + i * 0.08 }} className="md:col-span-3 lg:col-span-3">
-            <Panel className="flex h-full flex-col p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet/40 bg-violet/15 text-cyan shadow-[0_0_30px_-8px_#6366f1]">
-                <f.icon size={18} />
-              </div>
-              <h3 className="mt-auto pt-6 font-display text-xl font-bold">{f.title}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-soft">{f.text}</p>
-            </Panel>
-          </motion.div>
-        ))}
-
-        {/* Destinations */}
-        <motion.div {...reveal} transition={{ duration: 0.8, delay: 0.2 }} className="md:col-span-6 lg:col-span-6">
-          <Panel className="h-full p-6">
-            <div className="flex items-center justify-between">
-              <PanelLabel>Quick destinations · {CURATED_SITES.length}</PanelLabel>
-              <Link to="/explore" className="chip hover:border-violet/60 hover:text-white">
-                All
+        {/* Reader's log */}
+        <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
+          <div className="flex items-baseline justify-between border-b border-ink pb-3">
+            <h3 className="font-display text-3xl">Your travel log</h3>
+            <Link to="/favorites" className="label hover:text-accent">
+              Vault →
+            </Link>
+          </div>
+          {recent.length === 0 ? (
+            <div className="border-b border-line-2 py-10">
+              <p className="max-w-sm text-soft">No journeys yet. Everything you visit is logged here — only in this browser, never on a server.</p>
+              <Link to="/machine?url=apple.com&year=1997" className="mt-5 inline-flex items-center gap-2 border-b border-ink pb-0.5 font-medium hover:border-accent hover:text-accent">
+                Try Apple in 1997 <ArrowRight size={14} />
               </Link>
             </div>
-            <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {CURATED_SITES.slice(0, 6).map((s) => (
-                <button
-                  key={s.url}
-                  onClick={() => navigate(`/machine?url=${s.url}&year=${Math.max(1996, s.founded + 1)}`)}
-                  className="group flex flex-col items-center gap-2 rounded-2xl border border-transparent p-3 transition-all hover:border-line-2 hover:bg-white/[0.03]"
-                >
-                  <span className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
-                    <SiteGlyph url={s.url} size={46} />
-                  </span>
-                  <span className="text-[11px] text-soft">{s.name}</span>
-                  <span className="font-mono text-[10px] text-mute">{Math.max(1996, s.founded + 1)}</span>
-                </button>
-              ))}
-            </div>
-          </Panel>
-        </motion.div>
-
-        {/* Recent journeys */}
-        <motion.div {...reveal} transition={{ duration: 0.8 }} className="md:col-span-3 lg:col-span-5">
-          <Panel className="h-full p-6">
-            <PanelLabel className="mb-4">Last journeys</PanelLabel>
-            {recent.length === 0 ? (
-              <p className="text-[13px] text-mute">No trips yet. Your travel log lives only in this browser.</p>
-            ) : (
-              <ul className="space-y-1">
-                {recent.map((h) => (
-                  <li key={h.visitedAt}>
-                    <Link
-                      to={`/machine?url=${encodeURIComponent(h.url)}&year=${h.year}${h.timestamp ? `&ts=${h.timestamp}` : ''}`}
-                      className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04]"
-                    >
-                      <SiteGlyph url={h.url} size={30} />
-                      <span className="min-w-0 flex-1 truncate font-mono text-xs">{h.url}</span>
-                      <span className="font-display font-bold text-violet-2">{h.year}</span>
-                      <span className="w-14 text-right text-[10px] text-mute">{relativeTime(h.visitedAt)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Panel>
-        </motion.div>
-
-        {/* How it works */}
-        <motion.div {...reveal} transition={{ duration: 0.8, delay: 0.1 }} className="md:col-span-3 lg:col-span-7">
-          <Panel className="h-full p-6">
-            <PanelLabel className="mb-5">Operating procedure</PanelLabel>
-            <ol className="grid gap-4 sm:grid-cols-3">
-              {[
-                { icon: Zap, t: 'Enter a URL', d: 'Any public website address.' },
-                { icon: Layers, t: 'Pick a year', d: 'Drag the timeline; markers show real capture density.' },
-                { icon: Shield, t: 'Step inside', d: 'Browse the archived page in a sandboxed viewer.' },
-              ].map((s, i) => (
-                <li key={s.t} className="relative rounded-2xl border border-line bg-white/[0.02] p-4">
-                  <div className="font-mono text-[10px] text-mute">0{i + 1}</div>
-                  <s.icon size={16} className="mt-3 text-violet-2" />
-                  <div className="mt-2 font-display font-bold">{s.t}</div>
-                  <div className="mt-1 text-[12px] text-soft">{s.d}</div>
+          ) : (
+            <ul>
+              {recent.map((h) => (
+                <li key={h.visitedAt}>
+                  <Link
+                    to={`/machine?url=${encodeURIComponent(h.url)}&year=${h.year}${h.timestamp ? `&ts=${h.timestamp}` : ''}`}
+                    className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-line-2 py-3.5 transition-colors hover:bg-paper-3"
+                  >
+                    <SiteGlyph url={h.url} size={30} />
+                    <span className="truncate font-mono text-[13px]">{h.url}</span>
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-display text-2xl italic text-accent">{h.year}</span>
+                      <span className="w-14 text-right font-mono text-[10px] text-mute">{relativeTime(h.visitedAt)}</span>
+                    </span>
+                  </Link>
                 </li>
               ))}
-            </ol>
-          </Panel>
+            </ul>
+          )}
         </motion.div>
       </div>
     </section>

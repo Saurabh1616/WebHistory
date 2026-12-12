@@ -31,32 +31,32 @@ export function ErasTimeline() {
         <div className="mx-auto mb-10 flex w-full max-w-[1400px] items-end justify-between gap-6 px-4 sm:px-6">
           <div>
             <div className="label mb-4 text-violet-2">Scroll to travel</div>
-            <h2 id="eras-title" className="font-display text-4xl font-bold leading-[0.95] tracking-tighter sm:text-6xl">
+            <h2 id="eras-title" className="font-display text-4xl  leading-[0.95] tracking-tighter sm:text-6xl">
               Three decades,
               <br />
               <span className="text-outline">one timeline.</span>
             </h2>
           </div>
-          <motion.div className="hidden font-display text-[120px] font-bold leading-none tracking-tighter text-white/[0.06] tabular-nums md:block">
+          <motion.div className="hidden font-display text-[120px]  leading-none tracking-tighter text-ink/[0.06] tabular-nums md:block">
             <motion.span>{yearNum}</motion.span>
           </motion.div>
         </div>
 
         <div className="relative">
-          <div className="absolute inset-x-0 top-[34px] h-px bg-white/10" />
-          <motion.div className="absolute left-0 top-[34px] h-px bg-gradient-to-r from-violet via-cyan to-volt shadow-[0_0_12px_#38bdf8]" style={{ width: progress }} />
+          <div className="absolute inset-x-0 top-[34px] h-px bg-ink/10" />
+          <motion.div className="absolute left-0 top-[34px] h-px bg-accent" style={{ width: progress }} />
           <motion.div style={{ x }} className="flex w-max gap-6 pl-[max(1rem,calc((100vw-1400px)/2+1.5rem))] pr-[30vw]">
             {ERAS.map((e) => (
               <div key={e.year} className="w-[78vw] max-w-[360px] shrink-0 sm:w-[340px]">
                 <div className="mb-6 flex items-center gap-3">
-                  <span className="relative z-10 h-[14px] w-[14px] rotate-45 border-2 border-cyan bg-void shadow-[0_0_16px_#38bdf8]" />
+                  <span className="relative z-10 h-[14px] w-[14px] rotate-45 border-2 border-accent bg-void" />
                   <span className="font-mono text-xs text-mute">{e.year}</span>
                 </div>
                 <div className="panel spotlight group p-6 transition-transform duration-500 hover:-translate-y-1">
-                  <div className="font-display text-6xl font-bold tracking-tighter text-gradient">{e.year}</div>
-                  <h3 className="mt-3 font-display text-xl font-bold">{e.title}</h3>
+                  <div className="font-display text-6xl  tracking-tighter text-gradient">{e.year}</div>
+                  <h3 className="mt-3 font-display text-xl ">{e.title}</h3>
                   <p className="mt-2 min-h-[60px] text-[13px] leading-relaxed text-soft">{e.text}</p>
-                  <Link to={`/machine?url=${e.url}&year=${e.go}`} className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-violet-2 hover:text-white">
+                  <Link to={`/machine?url=${e.url}&year=${e.go}`} className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-violet-2 hover:text-ink">
                     Visit {e.url} in {e.go} <ArrowUpRight size={12} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 </div>

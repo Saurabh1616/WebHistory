@@ -24,7 +24,7 @@ export function EvolutionShowcase() {
       <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
         <div>
           <div className="label mb-4 text-violet-2">Live from the archive</div>
-          <h2 id="evo-title" className="font-display text-4xl font-bold leading-[0.95] tracking-tighter sm:text-6xl">
+          <h2 id="evo-title" className="font-display text-4xl  leading-[0.95] tracking-tighter sm:text-6xl">
             Watch giants
             <br />
             <span className="text-gradient">grow up.</span>
@@ -47,14 +47,14 @@ export function EvolutionShowcase() {
                 setSiteIdx(i);
                 setYearIdx(0);
               }}
-              className={`group relative flex shrink-0 items-center gap-3 rounded-2xl border p-3 text-left transition-all lg:p-4 ${
-                i === siteIdx ? 'border-violet/50 bg-violet/10' : 'border-line bg-white/[0.02] hover:border-line-2'
+              className={`group relative flex shrink-0 items-center gap-3 rounded-[3px] border p-3 text-left transition-all lg:p-4 ${
+                i === siteIdx ? 'border-ink bg-paper-3 [box-shadow:3px_3px_0_0_#1a1613]' : 'border-line-2 bg-transparent hover:border-ink'
               }`}
             >
-              {i === siteIdx && <motion.span layoutId="evo-site" className="absolute inset-0 -z-10 rounded-2xl shadow-[0_0_40px_-10px_#6366f1]" />}
+              {i === siteIdx && <motion.span layoutId="evo-site" className="absolute inset-0 -z-10 rounded-[3px]" />}
               <SiteGlyph url={s.url} size={40} />
               <div>
-                <div className="font-display text-lg font-bold">{s.name}</div>
+                <div className="font-display text-lg ">{s.name}</div>
                 <div className="hidden font-mono text-[11px] text-mute lg:block">
                   {s.years[0]} → {s.years.at(-1)}
                 </div>
@@ -64,14 +64,14 @@ export function EvolutionShowcase() {
         </div>
 
         {/* browser */}
-        <div className="overflow-hidden rounded-[22px] border border-line-2 bg-ink shadow-[0_50px_140px_-50px_rgba(99,102,241,.5)]">
-          <div className="flex items-center gap-3 border-b border-line bg-white/[0.03] px-4 py-3">
+        <div className="overflow-hidden rounded-[3px] border border-line-2 bg-paper-2">
+          <div className="flex items-center gap-3 border-b border-line bg-ink/[0.03] px-4 py-3">
             <div className="flex gap-1.5" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-[#6366f1]" />
-              <span className="h-3 w-3 rounded-full bg-[#38bdf8]" />
-              <span className="h-3 w-3 rounded-full bg-[#f4f7ff]/75" />
+              <span className="h-3 w-3 rounded-full border border-ink/40" />
+              <span className="h-3 w-3 rounded-full border border-ink/40" />
+              <span className="h-3 w-3 rounded-full border border-ink/40" />
             </div>
-            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 font-mono text-xs text-soft">
+            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-paper-3 px-3 py-1.5 font-mono text-xs text-soft">
               <Lock size={11} className="text-signal" />
               <span className="truncate">{snap.data ? archiveUrl(snap.data.timestamp, snap.data.original).replace('https://', '') : `${site.url} · ${year}`}</span>
             </div>
@@ -93,12 +93,12 @@ export function EvolutionShowcase() {
                 className="absolute inset-0"
               >
                 {snap.loading ? (
-                  <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink">
+                  <div className="flex h-full flex-col items-center justify-center gap-3 bg-paper-2">
                     <Spinner size={26} />
                     <div className="label">Locating {site.name} · {year}</div>
                   </div>
                 ) : snap.error ? (
-                  <div className="flex h-full items-center justify-center bg-ink px-4">
+                  <div className="flex h-full items-center justify-center bg-paper-2 px-4">
                     <ErrorState error={snap.error} url={site.url} compact />
                   </div>
                 ) : snap.data ? (
@@ -110,14 +110,14 @@ export function EvolutionShowcase() {
                     lazy
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-ink text-sm text-mute">No capture found near {year}.</div>
+                  <div className="flex h-full items-center justify-center bg-paper-2 text-sm text-mute">No capture found near {year}.</div>
                 )}
               </motion.div>
             </AnimatePresence>
           </div>
 
           {/* year scrubber */}
-          <div className="flex flex-wrap items-center gap-3 border-t border-line bg-black/50 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 border-t border-line bg-paper-3 px-4 py-3">
             <div className="flex flex-1 items-center gap-1" role="tablist" aria-label="Year">
               {site.years.map((y, i) => (
                 <button
@@ -125,9 +125,9 @@ export function EvolutionShowcase() {
                   role="tab"
                   aria-selected={y === year}
                   onClick={() => setYearIdx(i)}
-                  className={`relative flex-1 rounded-full px-2 py-2 font-mono text-xs tabular-nums transition-colors ${y === year ? 'text-white' : 'text-mute hover:text-white'}`}
+                  className={`relative flex-1 rounded-full px-2 py-2 font-mono text-xs tabular-nums transition-colors ${y === year ? 'text-paper-3' : 'text-mute hover:text-ink'}`}
                 >
-                  {y === year && <motion.span layoutId="evo-year" className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet to-volt shadow-[0_0_24px_-4px_#38bdf8]" />}
+                  {y === year && <motion.span layoutId="evo-year" className="absolute inset-0 -z-10 rounded-full bg-accent" />}
                   {y === site.years.at(-1) && y >= 2024 ? 'Now' : y}
                 </button>
               ))}

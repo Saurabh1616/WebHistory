@@ -27,7 +27,7 @@ export default function Explore() {
       <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <PanelLabel className="mb-4 text-violet-2">The archive museum</PanelLabel>
-          <h1 className="font-display text-5xl font-bold leading-[0.9] tracking-tighter sm:text-7xl">
+          <h1 className="font-display text-5xl  leading-[0.9] tracking-tighter sm:text-7xl">
             Explore <span className="text-outline">the</span>
             <br />
             <span className="text-gradient">digital past.</span>
@@ -47,7 +47,7 @@ export default function Explore() {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter destinations…"
             aria-label="Filter destinations"
-            className="w-full rounded-full border border-line-2 bg-black/50 py-3 pl-11 pr-4 font-mono text-sm backdrop-blur placeholder:text-mute focus:border-cyan/70 focus:outline-none focus:shadow-[0_0_40px_-10px_#38bdf8]"
+            className="w-full rounded-full border border-line-2 bg-paper-3 py-3 pl-11 pr-4 font-mono text-sm placeholder:text-mute focus:border-accent/50 focus:outline-none"
           />
         </form>
       </div>
@@ -60,9 +60,9 @@ export default function Explore() {
               role="tab"
               aria-selected={cat === c.id}
               onClick={() => setParams(c.id === 'all' ? {} : { cat: c.id }, { replace: true })}
-              className={`relative rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${cat === c.id ? 'border-violet/60 text-white' : 'border-line text-mute hover:text-white'}`}
+              className={`relative rounded-full border px-4 py-2 text-[13px] transition-colors ${cat === c.id ? 'border-ink text-paper-3' : 'border-line-2 text-soft hover:border-ink hover:text-ink'}`}
             >
-              {cat === c.id && <motion.span layoutId="cat-pill" className="absolute inset-0 -z-10 rounded-full bg-violet/25 shadow-[0_0_30px_-8px_#38bdf8]" />}
+              {cat === c.id && <motion.span layoutId="cat-pill" className="absolute inset-0 -z-10 rounded-full bg-ink" />}
               {c.label}
             </button>
           ))}

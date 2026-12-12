@@ -77,7 +77,7 @@ export default function TimeMachine() {
               <PanelLabel className="mb-4 text-violet-2">
                 <Zap size={12} /> Chrono-drive idle
               </PanelLabel>
-              <h1 className="font-display text-4xl font-bold leading-[0.95] tracking-tighter sm:text-6xl">
+              <h1 className="font-display text-4xl  leading-[0.95] tracking-tighter sm:text-6xl">
                 Where are we
                 <br />
                 <span className="text-gradient">going this time?</span>
@@ -92,7 +92,7 @@ export default function TimeMachine() {
               </div>
               <div className="mt-6 flex flex-wrap gap-2">
                 {(recentSites.length ? recentSites : CURATED_SITES.slice(0, 6).map((s) => s.url)).slice(0, 6).map((u) => (
-                  <button key={u} onClick={() => update({ url: u, year: String(year) })} className="chip hover:border-violet/60 hover:text-white">
+                  <button key={u} onClick={() => update({ url: u, year: String(year) })} className="chip hover:border-accent/50 hover:text-ink">
                     {u}
                   </button>
                 ))}
@@ -119,7 +119,7 @@ export default function TimeMachine() {
           <SiteGlyph url={url} size={52} />
           <div className="min-w-0">
             <div className="label">Time machine · target</div>
-            <h1 className="truncate font-display text-3xl font-bold tracking-tight sm:text-4xl">{url}</h1>
+            <h1 className="truncate font-display text-3xl  tracking-tight sm:text-4xl">{url}</h1>
           </div>
           <button
             className={`icon-btn ${isFavoriteSite(url) ? '!border-warn/50 !text-warn' : ''}`}
@@ -163,7 +163,7 @@ export default function TimeMachine() {
                     exit={{ opacity: 0, height: 0 }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-4 flex items-center gap-2 rounded-xl border border-warn/30 bg-warn/10 px-4 py-2.5 text-xs text-warn">
+                    <div className="mt-4 flex items-center gap-2 rounded-[3px] border border-warn/30 bg-warn/10 px-4 py-2.5 text-xs text-warn">
                       <Info size={14} /> No captures of {url} exist for {year}. Showing the closest archived year: <strong>{effectiveYear}</strong>.
                     </div>
                   </motion.div>
@@ -223,15 +223,15 @@ export default function TimeMachine() {
               <div className="grid gap-5 sm:grid-cols-2 xl:col-span-4 xl:grid-cols-1 xl:content-start">
                 <Panel className="p-5">
                   <PanelLabel className="mb-4">
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_8px_#34d399]" /> Snapshot telemetry
+                    <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Snapshot telemetry
                   </PanelLabel>
                   {shown ? (
                     <motion.div key={shown.timestamp} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      <div className="font-display text-2xl font-bold leading-tight">{formatTs(shown.timestamp)}</div>
+                      <div className="font-display text-2xl  leading-tight">{formatTs(shown.timestamp)}</div>
                       <div className="mt-1 text-xs text-mute">{formatTs(shown.timestamp, 'time')} · HTTP {shown.status}</div>
                       <dl className="mt-4 divide-y divide-line text-xs">
                         <Row k="Archived URL">
-                          <a href={archiveUrl(shown.timestamp, shown.original)} target="_blank" rel="noreferrer" className="break-all text-violet-2 hover:text-white">
+                          <a href={archiveUrl(shown.timestamp, shown.original)} target="_blank" rel="noreferrer" className="break-all text-violet-2 hover:text-ink">
                             {archiveUrl(shown.timestamp, shown.original).replace('https://', '')}
                           </a>
                         </Row>
@@ -298,8 +298,8 @@ export default function TimeMachine() {
                         <button
                           key={y.year}
                           onClick={() => update({ year: String(y.year), ts: null, date: null })}
-                          className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] tabular-nums transition-colors ${
-                            y.year === effectiveYear ? 'bg-violet text-white' : 'bg-white/[0.04] text-soft hover:bg-violet/30'
+                          className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] tabular-nums transition-colors ${
+                            y.year === effectiveYear ? 'bg-accent text-paper-3' : 'bg-ink/[0.05] text-soft hover:bg-ink hover:text-paper-3'
                           }`}
                           title={`${y.captures.toLocaleString()} captures`}
                         >

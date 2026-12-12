@@ -21,10 +21,6 @@ export function WebsiteCard({ site, index = 0 }: { site: CuratedSite; index?: nu
       transition={{ duration: 0.45, delay: Math.min(index, 12) * 0.04, ease: [0.16, 1, 0.3, 1] }}
     >
       <Panel className="group flex h-full flex-col p-5 transition-transform duration-500 hover:-translate-y-1">
-        <div
-          className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-          style={{ background: `radial-gradient(400px circle at 0% 0%, ${site.color}14, transparent 60%)` }}
-        />
         <div className="relative flex items-start justify-between">
           <SiteGlyph url={site.url} size={52} />
           <div className="flex items-center gap-2">
@@ -39,7 +35,7 @@ export function WebsiteCard({ site, index = 0 }: { site: CuratedSite; index?: nu
             </button>
           </div>
         </div>
-        <h3 className="relative mt-5 font-display text-2xl font-bold tracking-tight">{site.name}</h3>
+        <h3 className="relative mt-5 font-display text-2xl  tracking-tight">{site.name}</h3>
         <div className="relative font-mono text-xs text-mute">{site.url}</div>
         <p className="relative mt-3 flex-1 text-[13px] leading-relaxed text-soft">{site.description}</p>
         <div className="relative mt-5 flex gap-2">

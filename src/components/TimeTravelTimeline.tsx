@@ -108,11 +108,9 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
         <div>
           <div className="label mb-1">Destination year</div>
           <div className="flex items-end gap-4">
-            <span className="[filter:drop-shadow(0_0_18px_rgba(56,189,248,.6))_drop-shadow(0_0_40px_rgba(99,102,241,.4))]">
-              <RollingYear year={shown} className="font-display text-6xl font-bold leading-none tracking-tighter sm:text-7xl" />
-            </span>
+            <RollingYear year={shown} className="font-display text-7xl italic leading-[0.85] text-accent sm:text-8xl" />
             <div className="pb-2">
-              <div className={`font-mono text-sm ${captures ? 'text-signal' : 'text-warn'}`}>
+              <div className={`font-mono text-sm ${captures ? 'text-ink' : 'text-warn'}`}>
                 {captures ? `${compactNumber(captures)} captures` : 'No captures'}
               </div>
               <div className="text-[11px] uppercase tracking-[0.14em] text-mute">{captures ? 'archived this year' : 'nearest year will be used'}</div>
@@ -148,13 +146,13 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
             onPointerUp={onPointerUp}
             onPointerCancel={() => setDragYear(null)}
             onPointerLeave={() => setHoverYear(null)}
-            className="group relative h-36 cursor-ew-resize touch-none select-none rounded-xl focus-visible:outline-offset-8"
+            className="group relative h-36 cursor-ew-resize touch-none select-none rounded-[3px] focus-visible:outline-offset-8"
           >
             {/* baseline */}
-            <div className="absolute inset-x-0 bottom-8 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-8 h-px bg-ink/30" />
             {/* selected range glow */}
             <motion.div
-              className="absolute bottom-8 h-px bg-gradient-to-r from-violet to-volt shadow-[0_0_12px_#38bdf8]"
+              className="absolute bottom-8 h-px bg-accent"
               style={{ left: 0 }}
               animate={{ width: `${pct(shown)}%` }}
               transition={{ type: 'spring', stiffness: 300, damping: 35 }}
@@ -168,16 +166,11 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
               return (
                 <div key={y} className="absolute bottom-8 flex -translate-x-1/2 flex-col items-center" style={{ left: `${pct(y)}%` }}>
                   <motion.div
-                    className={`w-[6px] rounded-full ${c ? '' : 'bg-white/10'}`}
-                    style={{
-                      background: c ? (active ? 'linear-gradient(to top,#4f46e5,#22d3ee,#f4f7ff)' : 'linear-gradient(to top,rgba(99,102,241,.3),rgba(56,189,248,.65))') : undefined,
-                      boxShadow: active ? '0 0 18px #38bdf8, 0 0 40px #6366f1' : undefined,
-                    }}
+                    className={`w-[7px] ${c ? (active ? 'bg-accent' : 'bg-ink/80') : 'bg-ink/10'}`}
                     initial={{ height: 0 }}
                     animate={{ height: active ? h + 8 : h, opacity: active || hoverYear === y ? 1 : near ? 0.9 : 0.6 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 26, delay: (y - MIN_YEAR) * 0.012 }}
                   />
-                  {c > 0 && <span className={`absolute -bottom-[5px] h-[9px] w-[9px] rotate-45 border ${active ? 'border-white bg-violet' : 'border-violet/60 bg-void'}`} />}
                 </div>
               );
             })}
@@ -187,7 +180,7 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
               <span
                 key={`l${y}`}
                 className={`absolute bottom-0 -translate-x-1/2 font-mono text-[10px] tabular-nums transition-colors ${
-                  y === shown ? 'text-white' : y % 5 === 0 || y === MIN_YEAR || y === MAX_YEAR ? 'text-mute' : 'text-transparent sm:text-white/15'
+                  y === shown ? 'text-ink' : y % 5 === 0 || y === MIN_YEAR || y === MAX_YEAR ? 'text-mute' : 'text-transparent sm:text-ink/15'
                 }`}
                 style={{ left: `${pct(y)}%` }}
               >
@@ -201,17 +194,15 @@ export function TimeTravelTimeline({ summary, year, onChange }: Props) {
               animate={{ left: `${pct(shown)}%` }}
               transition={{ type: 'spring', stiffness: 420, damping: 36 }}
             >
-              <div className="h-full w-px bg-gradient-to-b from-transparent via-white to-white" />
-              <div className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border border-white bg-violet shadow-[0_0_20px_#38bdf8]" />
-              <div className="absolute -bottom-1 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-void shadow-[0_0_24px_rgba(56,189,248,.9)]">
-                <div className="m-[3px] h-[10px] w-[10px] rounded-full bg-gradient-to-br from-violet-2 to-volt" />
-              </div>
+              <div className="h-full w-px bg-accent" />
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-accent px-1.5 py-0.5 font-mono text-[10px] text-paper-3">{shown}</div>
+              <div className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-accent bg-paper-3" />
             </motion.div>
 
             {/* hover tooltip */}
             {hoverYear !== null && dragYear === null && hoverYear !== year && (
               <div
-                className="pointer-events-none absolute -top-2 -translate-x-1/2 -translate-y-full rounded-md border border-line-2 bg-black/80 px-2 py-1 font-mono text-[10px] text-soft backdrop-blur"
+                className="pointer-events-none absolute -top-2 -translate-x-1/2 -translate-y-full rounded-[2px] border border-line-2 bg-paper-3 px-2 py-1 font-mono text-[10px] text-soft"
                 style={{ left: `${pct(hoverYear)}%` }}
               >
                 {hoverYear} · {compactNumber(counts.get(hoverYear) ?? 0)}
